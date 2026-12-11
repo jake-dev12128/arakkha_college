@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 
 import {
@@ -16,13 +15,13 @@ import {
 import DOMPurify from "dompurify";
 
 import PageHero from "../../components/common/PageHero.jsx";
-import SectionTitle from "../../components/common/SectionTitle.jsx";
 import { aboutService } from "../../services/about.service.js";
 
 // ==================================================
 // STATIC IMAGES
 // ==================================================
 
+const INTRODUCTION_IMAGE = "/img/acdemic.jpg";
 const VISION_IMAGE = "/img/coll.jpg";
 const MISSION_IMAGE = "/img/c3.jpg";
 
@@ -116,15 +115,18 @@ function RichText({
 }
 
 // ==================================================
-// VISION / MISSION FEATURE
+// ABOUT FEATURE
+// INTRODUCTION / VISION / MISSION
 // ==================================================
 
 function AboutFeature({
+  eyebrow,
   title,
   description,
   image,
   imageAlt,
   reverse = false,
+  descriptionColor = "var(--public-text)",
 }) {
   return (
     <Grid
@@ -132,11 +134,17 @@ function AboutFeature({
         base: "minmax(0, 1fr)",
         md: "repeat(2, minmax(0, 1fr))",
       }}
-      gap={{ base: 6, md: 10 }}
+      gap={{
+        base: 8,
+        md: 10,
+        lg: 14,
+      }}
       alignItems="center"
       width="100%"
     >
-      {/* STATIC IMAGE */}
+      {/* ==========================================
+          STATIC IMAGE
+      ========================================== */}
 
       <GridItem
         minW="0"
@@ -149,23 +157,32 @@ function AboutFeature({
           width="100%"
           overflow="hidden"
           borderRadius="2xl"
+          borderWidth="1px"
+          borderColor="var(--public-border)"
+          bg="var(--public-surface-alt)"
           boxShadow="md"
         >
           <Image
             src={image}
             alt={imageAlt}
+            display="block"
             width="100%"
             height={{
               base: "240px",
-              md: "320px",
+              sm: "280px",
+              md: "340px",
+              lg: "400px",
             }}
             objectFit="cover"
+            objectPosition="center"
             loading="lazy"
           />
         </Box>
       </GridItem>
 
-      {/* CONTENT */}
+      {/* ==========================================
+          CONTENT
+      ========================================== */}
 
       <GridItem
         minW="0"
@@ -174,15 +191,76 @@ function AboutFeature({
           md: reverse ? 1 : 2,
         }}
       >
-        <Heading
-          size="xl"
-          mb="5"
-          color="var(--public-text)"
+        <VStack
+          align="stretch"
+          gap={{
+            base: 4,
+            md: 5,
+          }}
+          width="100%"
         >
-          {title}
-        </Heading>
+          {/* EYEBROW */}
 
-        <RichText html={description} />
+          {eyebrow && (
+            <Text
+              color="var(--public-accent)"
+              fontWeight="800"
+              textTransform="uppercase"
+              letterSpacing="wider"
+              fontSize="sm"
+            >
+              {eyebrow}
+            </Text>
+          )}
+
+          {/* SECTION TITLE */}
+
+          <Heading
+            as="h2"
+            size={{
+              base: "xl",
+              md: "2xl",
+            }}
+            color="var(--public-text)"
+            lineHeight="1.4"
+            overflowWrap="anywhere"
+          >
+            {title}
+          </Heading>
+
+          {/* ACCENT LINE */}
+
+          <Box
+            width="48px"
+            height="4px"
+            borderRadius="full"
+            bg="var(--public-accent)"
+          />
+
+          {/* SECTION DESCRIPTION */}
+
+          <Box
+            width="100%"
+            maxW="none"
+            minW="0"
+            css={{
+              "& p": {
+                maxWidth: "none !important",
+                width: "100% !important",
+                whiteSpace: "normal !important",
+              },
+
+              "& div": {
+                maxWidth: "none !important",
+              },
+            }}
+          >
+            <RichText
+              html={description}
+              color={descriptionColor}
+            />
+          </Box>
+        </VStack>
       </GridItem>
     </Grid>
   );
@@ -325,49 +403,44 @@ export default function About() {
       />
 
       {/* ==========================================
-          WHO WE ARE — FULL WIDTH
+          WHO WE ARE — ABOUT ACC
+          IMAGE LEFT / TEXT RIGHT
       ========================================== */}
-
-      {/* WHO WE ARE */}
 
       <Box
         as="section"
         width="100%"
-        py={{ base: 14, md: 20 }}
+        py={{
+          base: 14,
+          md: 20,
+        }}
         bg="var(--public-bg)"
         color="var(--public-text)"
       >
-        <Container maxW="1280px" width="100%">
-          <SectionTitle
-            eyebrow={about.introduction?.eyebrow || ""}
-            title={about.introduction?.title || ""}
+        <Container
+          maxW="1280px"
+          width="100%"
+        >
+          <AboutFeature
+            eyebrow={
+              about.introduction?.eyebrow || ""
+            }
+            title={
+              about.introduction?.title || ""
+            }
+            description={
+              about.introduction?.description
+            }
+            image={INTRODUCTION_IMAGE}
+            imageAlt="Arakkha Computer College"
+            descriptionColor="var(--public-muted)"
           />
-
-          <Box
-            mt="6"
-            width="100%"
-            maxWidth="none"
-            css={{
-              "& p": {
-                maxWidth: "none !important",
-                width: "100% !important",
-                whiteSpace: "normal !important",
-              },
-              "& div": {
-                maxWidth: "none !important",
-              },
-            }}
-          >
-            <RichText
-              html={about.introduction?.description}
-              color="var(--public-muted)"
-            />
-          </Box>
         </Container>
       </Box>
 
       {/* ==========================================
           VISION SECTION
+          TEXT LEFT / IMAGE RIGHT
       ========================================== */}
 
       <Box
@@ -375,7 +448,10 @@ export default function About() {
         width="100%"
         bg="var(--public-surface-alt)"
         color="var(--public-text)"
-        py={{ base: "14", md: "20" }}
+        py={{
+          base: "14",
+          md: "20",
+        }}
       >
         <Container
           maxW="1280px"
@@ -390,12 +466,14 @@ export default function About() {
             }
             image={VISION_IMAGE}
             imageAlt="ACC Computer College Vision"
+            reverse
           />
         </Container>
       </Box>
 
       {/* ==========================================
           MISSION SECTION
+          IMAGE LEFT / TEXT RIGHT
       ========================================== */}
 
       <Box
@@ -403,7 +481,10 @@ export default function About() {
         width="100%"
         bg="var(--public-bg)"
         color="var(--public-text)"
-        py={{ base: "14", md: "20" }}
+        py={{
+          base: "14",
+          md: "20",
+        }}
       >
         <Container
           maxW="1280px"
@@ -418,7 +499,6 @@ export default function About() {
             }
             image={MISSION_IMAGE}
             imageAlt="ACC Computer College Mission"
-            reverse
           />
         </Container>
       </Box>

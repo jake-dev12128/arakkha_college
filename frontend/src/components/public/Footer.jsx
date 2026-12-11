@@ -35,10 +35,10 @@ const collegeLinks = [
     label: "Faculties & Staff",
     to: "/faculties-staff",
   },
-  {
-    label: "Collaboration",
-    to: "/collaboration",
-  },
+  // {
+  //   label: "Collaboration",
+  //   to: "/collaboration",
+  // },
 ];
 
 const informationLinks = [
@@ -54,10 +54,10 @@ const informationLinks = [
     label: "Entrance Information",
     to: "/academic/entrance-information",
   },
-  {
-    label: "Entrance Student Lists",
-    to: "/academic/entrance-students",
-  },
+  // {
+  //   label: "Entrance Student Lists",
+  //   to: "/academic/entrance-students",
+  // },
 ];
 
 // ==================================================

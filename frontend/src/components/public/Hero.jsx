@@ -63,7 +63,7 @@ export default function Hero() {
 
               <Button
                 as={RouterLink}
-                to="/academic/entrance-students"
+                to="/academic/entrance-information"
                 size="lg"
                 variant="outline"
                 borderColor="whiteAlpha.700"
@@ -72,7 +72,7 @@ export default function Hero() {
                   bg: "whiteAlpha.200",
                 }}
               >
-                Entrance List
+                Entrance Information
               </Button>
             </Flex>
           </VStack>

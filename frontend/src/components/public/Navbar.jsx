@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 
 import {
@@ -37,7 +36,9 @@ import { useThemeMode } from "../../context/ThemeContext.jsx";
 const mainLinks = [
   { label: "Home", to: "/" },
   { label: "About Us", to: "/about" },
-  { label: "Collaboration", to: "/collaboration" },
+
+  // { label: "Collaboration", to: "/collaboration" },
+
   { label: "News", to: "/news" },
   { label: "Programs", to: "/programs" },
   { label: "Contact", to: "/contact" },
@@ -45,13 +46,14 @@ const mainLinks = [
 
 const admissionLinks = [
   {
-    label: "2026 Academic Year Entrance Information",
+    label: "Entrance Information",
     to: "/academic/entrance-information",
   },
-  {
-    label: "Entrance Student Lists",
-    to: "/academic/entrance-students",
-  },
+
+  // {
+  //   label: "Entrance Student Lists",
+  //   to: "/academic/entrance-students",
+  // },
 ];
 
 const staffLinks = [
@@ -69,19 +71,24 @@ const staffLinks = [
 // RESPONSIVE BREAKPOINT
 // ==================================================
 
-// 900px and above: Two-row full navigation
-// Below 900px: Compact header and hamburger
+// 1200px and above:
+// Single-row desktop navigation.
+//
+// Below 1200px:
+// Compact header with hamburger navigation.
 
 const desktopOnly = {
   display: "none",
-  "@media (min-width: 900px)": {
-    display: "block",
+
+  "@media (min-width: 1200px)": {
+    display: "flex",
   },
 };
 
 const mobileOnly = {
   display: "flex",
-  "@media (min-width: 900px)": {
+
+  "@media (min-width: 1200px)": {
     display: "none",
   },
 };
@@ -92,25 +99,29 @@ const mobileOnly = {
 
 const compactNavigation = {
   "--acc-nav-font-size": "14px",
-  "--acc-nav-padding": "5px",
+  "--acc-nav-padding": "6px",
+
   gap: "0px",
 
-  "@media (min-width: 1000px)": {
+  "@media (min-width: 1280px)": {
     "--acc-nav-font-size": "15px",
     "--acc-nav-padding": "8px",
-    gap: "2px",
-  },
 
-  "@media (min-width: 1200px)": {
-    "--acc-nav-font-size": "16px",
-    "--acc-nav-padding": "10px",
-    gap: "4px",
+    gap: "1px",
   },
 
   "@media (min-width: 1440px)": {
-    "--acc-nav-font-size": "17px",
-    "--acc-nav-padding": "13px",
-    gap: "6px",
+    "--acc-nav-font-size": "15px",
+    "--acc-nav-padding": "10px",
+
+    gap: "3px",
+  },
+
+  "@media (min-width: 1600px)": {
+    "--acc-nav-font-size": "16px",
+    "--acc-nav-padding": "12px",
+
+    gap: "4px",
   },
 };
 
@@ -144,11 +155,11 @@ const isProgramsRoute = (pathname) =>
   matchesRoute(pathname, "/programs") ||
   matchesRoute(pathname, "/academic/courses");
 
-const isAdmissionRoute = (pathname) =>
-  [
-    ...admissionLinks.map((link) => link.to),
-    "/academic/entrance-list",
-  ].some((route) => matchesRoute(pathname, route));
+// const isAdmissionRoute = (pathname) =>
+//   [
+//     ...admissionLinks.map((link) => link.to),
+//     "/academic/entrance-list",
+//   ].some((route) => matchesRoute(pathname, route));
 
 const isStaffRoute = (pathname) =>
   staffLinks.some((link) =>
@@ -208,18 +219,27 @@ function NavItem({
         return {
           display: "flex",
           alignItems: "center",
+
           justifyContent: mobile
             ? "flex-start"
             : "center",
 
+          position: "relative",
+          flexShrink: 0,
+
           width: mobile ? "100%" : "auto",
-          minHeight: mobile ? "48px" : "52px",
+
+          minHeight: mobile
+            ? "48px"
+            : "44px",
 
           padding: mobile
             ? "12px 16px"
-            : "12px var(--acc-nav-padding)",
+            : "10px var(--acc-nav-padding)",
 
-          borderRadius: mobile ? "9px" : "0",
+          borderRadius: mobile
+            ? "9px"
+            : "7px",
 
           fontSize: mobile
             ? "16px"
@@ -259,9 +279,8 @@ function NavItem({
                 "aria-current"
               ) === "page";
 
-        event.currentTarget.style.color = active
-          ? colors.accent
-          : colors.text;
+        event.currentTarget.style.color =
+          active ? colors.accent : colors.text;
       }}
     >
       {children}
@@ -270,7 +289,7 @@ function NavItem({
 }
 
 // ==================================================
-// DESKTOP / TABLET DROPDOWN
+// DESKTOP DROPDOWN
 // ==================================================
 
 function DesktopDropdown({
@@ -286,7 +305,7 @@ function DesktopDropdown({
     <Menu.Root
       positioning={{
         placement: "bottom-start",
-        gutter: 6,
+        gutter: 8,
       }}
     >
       <Menu.Trigger asChild>
@@ -295,14 +314,15 @@ function DesktopDropdown({
           type="button"
           variant="ghost"
           size="sm"
-          minH="52px"
-          h="52px"
+          minH="44px"
+          h="44px"
           px="var(--acc-nav-padding)"
-          gap="5px"
-          borderRadius="0"
+          gap="4px"
+          borderRadius="7px"
           fontSize="var(--acc-nav-font-size)"
           fontWeight={isActive ? 600 : 500}
           whiteSpace="nowrap"
+          flexShrink={0}
           color={
             isActive
               ? colors.accent
@@ -321,7 +341,7 @@ function DesktopDropdown({
         >
           {label}
 
-          <MdKeyboardArrowDown size={18} />
+          <MdKeyboardArrowDown size={17} />
         </Button>
       </Menu.Trigger>
 
@@ -408,7 +428,9 @@ function MobileDropdown({
   pathname,
   onNavigate,
 }) {
-  const [expanded, setExpanded] = useState(isActive);
+  const [expanded, setExpanded] =
+    useState(isActive);
+
   const colors = getColors(isDark);
 
   useEffect(() => {
@@ -520,6 +542,7 @@ function ThemeToggle({
       size="sm"
       minW="44px"
       minH="44px"
+      flexShrink={0}
       borderRadius="10px"
       color={colors.text}
       _hover={{
@@ -544,7 +567,8 @@ function ThemeToggle({
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
-  const { theme, toggleTheme } = useThemeMode();
+  const { theme, toggleTheme } =
+    useThemeMode();
 
   const isDark = theme === "dark";
   const colors = getColors(isDark);
@@ -552,9 +576,18 @@ export default function Navbar() {
   const location = useLocation();
   const pathname = location.pathname;
 
-  const programsActive = isProgramsRoute(pathname);
-  const admissionActive = isAdmissionRoute(pathname);
-  const staffActive = isStaffRoute(pathname);
+  const programsActive =
+    isProgramsRoute(pathname);
+
+  // const admissionActive =
+  //   isAdmissionRoute(pathname);
+
+  const staffActive =
+    isStaffRoute(pathname);
+
+  // ================================================
+  // CLOSE MOBILE MENU ON ROUTE CHANGE
+  // ================================================
 
   useEffect(() => {
     setOpen(false);
@@ -564,7 +597,14 @@ export default function Navbar() {
     setOpen(false);
   };
 
-  const renderNavItem = (link, mobile = false) => (
+  // ================================================
+  // NAVIGATION ITEM RENDERER
+  // ================================================
+
+  const renderNavItem = (
+    link,
+    mobile = false
+  ) => (
     <NavItem
       key={link.to}
       to={link.to}
@@ -585,12 +625,17 @@ export default function Navbar() {
     </NavItem>
   );
 
+  // ================================================
+  // RENDER
+  // ================================================
+
   return (
     <Box
       as="header"
       position="sticky"
       top="0"
       zIndex={1000}
+      width="100%"
       bg={colors.navbar}
       color={colors.heading}
       borderBottomWidth="1px"
@@ -603,33 +648,58 @@ export default function Navbar() {
       transition="background-color 0.2s ease"
     >
       <Container
-        maxW="1440px"
+        maxW="1600px"
+        width="100%"
+        minW="0"
         px={{
-          base: 4,
-          md: 6,
-          xl: 8,
+          base: 3,
+          sm: 4,
+          md: 5,
+          xl: 6,
+          "2xl": 8,
         }}
       >
         {/* ======================================
-            TOP ROW - BRAND + CONTROLS
+            SINGLE-ROW MAIN NAVBAR
+
+            LEFT: BRAND
+            CENTER: DESKTOP NAVIGATION
+            RIGHT: THEME / MOBILE MENU
         ====================================== */}
 
         <Flex
+          width="100%"
+          minW="0"
           minH={{
-            base: "78px",
-            md: "70px",
+            base: "68px",
+            md: "72px",
+          }}
+          css={{
+            "@media (min-width: 1200px)": {
+              minHeight: "76px",
+            },
           }}
           align="center"
           justify="space-between"
-          gap={4}
+          flexWrap="nowrap"
+          gap={{
+            base: 2,
+            md: 3,
+            xl: 4,
+          }}
         >
-          {/* BRAND */}
+          {/* ==================================
+              LEFT SECTION - BRAND
+          ================================== */}
 
           <Link
             as={RouterLink}
             to="/"
             onClick={closeMobileMenu}
             flexShrink={0}
+            display="flex"
+            alignItems="center"
+            textDecoration="none"
             _hover={{
               textDecoration: "none",
             }}
@@ -640,17 +710,26 @@ export default function Navbar() {
               borderRadius: "md",
             }}
           >
-            <HStack gap="3">
-              {/* LOGO */}
+            <HStack
+              gap={{
+                base: 2,
+                md: 3,
+              }}
+              align="center"
+              flexWrap="nowrap"
+            >
+              {/* COLLEGE LOGO */}
 
               <Box
                 w={{
-                  base: "56px",
-                  md: "72px",
+                  base: "48px",
+                  md: "56px",
+                  xl: "60px",
                 }}
                 h={{
-                  base: "56px",
-                  md: "72px",
+                  base: "48px",
+                  md: "56px",
+                  xl: "60px",
                 }}
                 flexShrink={0}
               >
@@ -658,6 +737,7 @@ export default function Navbar() {
                   as="img"
                   src="/logo.png"
                   alt="Arakkha Computer College logo"
+                  display="block"
                   w="100%"
                   h="100%"
                   objectFit="contain"
@@ -666,28 +746,31 @@ export default function Navbar() {
 
               {/* COLLEGE NAME */}
 
-              <Box>
+              <Box flexShrink={0}>
                 <Text
                   fontSize={{
-                    base: "18px",
-                    md: "22px",
+                    base: "16px",
+                    sm: "18px",
+                    md: "20px",
                   }}
                   fontWeight="800"
                   lineHeight="1.15"
                   letterSpacing="0.3px"
                   color={colors.heading}
+                  whiteSpace="nowrap"
                 >
                   ARAKKHA
                 </Text>
 
                 <Text
-                  mt="5px"
+                  mt="4px"
                   fontSize={{
-                    base: "11px",
-                    md: "13px",
+                    base: "9px",
+                    sm: "11px",
+                    md: "12px",
                   }}
                   fontWeight="600"
-                  letterSpacing="0.5px"
+                  letterSpacing="0.4px"
                   lineHeight="1.3"
                   color={colors.muted}
                   whiteSpace="nowrap"
@@ -698,15 +781,99 @@ export default function Navbar() {
             </HStack>
           </Link>
 
-          {/* RIGHT CONTROLS */}
+          {/* ==================================
+              CENTER SECTION
+              DESKTOP NAVIGATION
 
-          <HStack gap="2">
+              Visible from 1200px
+          ================================== */}
+
+          <Flex
+            as="nav"
+            aria-label="Main navigation"
+            css={{
+              ...desktopOnly,
+              ...compactNavigation,
+            }}
+            flex="1"
+            minW="0"
+            align="center"
+            justify="center"
+            flexWrap="nowrap"
+            whiteSpace="nowrap"
+          >
+            {/* HOME */}
+
+            {renderNavItem(mainLinks[0])}
+
+            {/* ABOUT US */}
+
+            {renderNavItem(mainLinks[1])}
+
+            {/* ==================================
+                TEMPORARILY DISABLED
+                ADMISSION DROPDOWN
+            ================================== */}
+
+            {/*
+            <DesktopDropdown
+              label="Admission"
+              links={admissionLinks}
+              isDark={isDark}
+              isActive={admissionActive}
+              pathname={pathname}
+            />
+            */}
+
+            {/* ENTRANCE INFORMATION */}
+
+            {renderNavItem(admissionLinks[0])}
+
+            {/* STAFF & ORGANIZATION */}
+
+            <DesktopDropdown
+              label="Staff & Organization"
+              links={staffLinks}
+              isDark={isDark}
+              isActive={staffActive}
+              pathname={pathname}
+            />
+
+            {/* NEWS / PROGRAMS / CONTACT */}
+
+            {mainLinks
+              .slice(2)
+              .map((link) =>
+                renderNavItem(link, false)
+              )}
+          </Flex>
+
+          {/* ==================================
+              RIGHT SECTION
+              THEME TOGGLE / HAMBURGER
+          ================================== */}
+
+          <HStack
+            gap={{
+              base: 1,
+              md: 2,
+            }}
+            align="center"
+            flexShrink={0}
+            flexWrap="nowrap"
+          >
+            {/* THEME TOGGLE */}
+
             <ThemeToggle
               isDark={isDark}
               toggleTheme={toggleTheme}
             />
 
-            {/* HAMBURGER: BELOW 900px */}
+            {/* ==================================
+                HAMBURGER BUTTON
+
+                Visible below 1200px
+            ================================== */}
 
             <Box css={mobileOnly}>
               <IconButton
@@ -742,57 +909,19 @@ export default function Navbar() {
         </Flex>
 
         {/* ======================================
-            DESKTOP + TABLET NAVIGATION
-            VISIBLE FROM 900px
-        ====================================== */}
+            MOBILE / TABLET NAVIGATION
 
-        <Box
-          css={desktopOnly}
-          borderTopWidth="1px"
-          borderColor={colors.border}
-        >
-          <Flex
-            css={compactNavigation}
-            minH="56px"
-            align="center"
-            justify="center"
-            flexWrap="nowrap"
-            whiteSpace="nowrap"
-          >
-            {renderNavItem(mainLinks[0])}
-            {renderNavItem(mainLinks[1])}
-
-            <DesktopDropdown
-              label="Admission"
-              links={admissionLinks}
-              isDark={isDark}
-              isActive={admissionActive}
-              pathname={pathname}
-            />
-
-            <DesktopDropdown
-              label="Staff & Organization"
-              links={staffLinks}
-              isDark={isDark}
-              isActive={staffActive}
-              pathname={pathname}
-            />
-
-            {mainLinks.slice(2).map((link) =>
-              renderNavItem(link, false)
-            )}
-          </Flex>
-        </Box>
-
-        {/* ======================================
-            MOBILE NAVIGATION
-            VISIBLE BELOW 900px
+            Visible below 1200px
         ====================================== */}
 
         <Box
           id="acc-mobile-navigation"
+          as="nav"
+          aria-label="Mobile navigation"
           css={mobileOnly}
           flexDirection="column"
+          width="100%"
+          minW="0"
         >
           {open && (
             <VStack
@@ -800,14 +929,34 @@ export default function Navbar() {
               align="stretch"
               gap="1"
               py="4"
-              maxH="calc(100dvh - 78px)"
+              maxH={{
+                base: "calc(100dvh - 68px)",
+                md: "calc(100dvh - 72px)",
+              }}
               overflowY="auto"
               borderTopWidth="1px"
               borderColor={colors.border}
             >
-              {renderNavItem(mainLinks[0], true)}
-              {renderNavItem(mainLinks[1], true)}
+              {/* HOME */}
 
+              {renderNavItem(
+                mainLinks[0],
+                true
+              )}
+
+              {/* ABOUT US */}
+
+              {renderNavItem(
+                mainLinks[1],
+                true
+              )}
+
+              {/* ==================================
+                  TEMPORARILY DISABLED
+                  MOBILE ADMISSION DROPDOWN
+              ================================== */}
+
+              {/*
               <MobileDropdown
                 label="Admission"
                 links={admissionLinks}
@@ -816,6 +965,16 @@ export default function Navbar() {
                 pathname={pathname}
                 onNavigate={closeMobileMenu}
               />
+              */}
+
+              {/* ENTRANCE INFORMATION */}
+
+              {renderNavItem(
+                admissionLinks[0],
+                true
+              )}
+
+              {/* STAFF & ORGANIZATION */}
 
               <MobileDropdown
                 label="Staff & Organization"
@@ -826,9 +985,13 @@ export default function Navbar() {
                 onNavigate={closeMobileMenu}
               />
 
-              {mainLinks.slice(2).map((link) =>
-                renderNavItem(link, true)
-              )}
+              {/* NEWS / PROGRAMS / CONTACT */}
+
+              {mainLinks
+                .slice(2)
+                .map((link) =>
+                  renderNavItem(link, true)
+                )}
             </VStack>
           )}
         </Box>

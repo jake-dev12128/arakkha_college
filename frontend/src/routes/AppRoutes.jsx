@@ -24,11 +24,11 @@ import About from "../pages/public/About.jsx";
 import Courses from "../pages/public/Courses.jsx";
 import CourseDetail from "../pages/public/CourseDetail.jsx";
 import EntranceInformation from "../pages/public/EntranceInformation.jsx";
-import EntranceStudentLists from "../pages/public/EntranceStudentLists.jsx";
+// import EntranceStudentLists from "../pages/public/EntranceStudentLists.jsx";
 import FacultyStaff from "../pages/public/FacultyStaff.jsx";
 import FacultyStaffDetail from "../pages/public/FacultyStaffDetail.jsx";
-import Collaboration from "../pages/public/Collaboration.jsx";
-import CollaborationDetail from "../pages/public/CollaborationDetail.jsx";
+// import Collaboration from "../pages/public/Collaboration.jsx";
+// import CollaborationDetail from "../pages/public/CollaborationDetail.jsx";
 import News from "../pages/public/News.jsx";
 import NewsDetail from "../pages/public/NewsDetail.jsx";
 import Programs from "../pages/public/Programs.jsx";
@@ -217,7 +217,7 @@ export default function AppRoutes() {
             element={<EntranceInformation />}
           />
 
-          <Route
+          {/* <Route
             path="/academic/entrance-students"
             element={<EntranceStudentLists />}
           />
@@ -230,7 +230,7 @@ export default function AppRoutes() {
                 replace
               />
             }
-          />
+          /> */}
 
           <Route
             path="/faculties-staff"
@@ -242,7 +242,7 @@ export default function AppRoutes() {
             element={<FacultyStaffDetail />}
           />
 
-          <Route
+          {/* <Route
             path="/collaboration"
             element={<Collaboration />}
           />
@@ -250,7 +250,7 @@ export default function AppRoutes() {
           <Route
             path="/collaboration/:id"
             element={<CollaborationDetail />}
-          />
+          /> */}
 
           <Route
             path="/news"
